@@ -1,0 +1,80 @@
+# BFS for Robot Path Planning
+
+rows = int(input("Enter number of rows: "))
+cols = int(input("Enter number of columns: "))
+
+grid = []
+
+print("Enter grid (0 = Free, 1 = Obstacle):")
+
+for i in range(rows):
+
+    row = list(map(int, input().split()))
+
+    grid.append(row)
+
+
+start_row = int(input("Enter starting row: "))
+start_col = int(input("Enter starting column: "))
+
+goal_row = int(input("Enter goal row: "))
+goal_col = int(input("Enter goal column: "))
+
+
+start = (start_row, start_col)
+goal = (goal_row, goal_col)
+
+queue = [(start, [start])]
+
+visited = [start]
+
+moves = [
+    (-1, 0),
+    (1, 0),
+    (0, -1),
+    (0, 1)
+]
+
+
+if grid[start_row][start_col] == 1 or grid[goal_row][goal_col] == 1:
+
+    print("Invalid start or goal position")
+
+else:
+
+    while queue:
+
+        current, path = queue.pop(0)
+
+        if current == goal:
+
+            print("\nPath Found:")
+            print(path)
+
+            print("Total Steps:", len(path) - 1)
+            break
+
+        row, col = current
+
+        for dr, dc in moves:
+
+            nr = row + dr
+            nc = col + dc
+
+            if 0 <= nr < rows and 0 <= nc < cols:
+
+                if grid[nr][nc] == 0:
+
+                    next_position = (nr, nc)
+
+                    if next_position not in visited:
+
+                        visited.append(next_position)
+
+                        new_path = path + [next_position]
+
+                        queue.append((next_position, new_path))
+
+    else:
+
+        print("No path found")
