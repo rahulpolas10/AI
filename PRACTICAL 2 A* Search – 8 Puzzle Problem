@@ -1,0 +1,114 @@
+# A* Search for 8 Puzzle
+
+start = tuple(map(int, input("Enter initial state (9 numbers): ").split()))
+
+goal = tuple(map(int, input("Enter goal state (9 numbers): ").split()))
+
+
+# Manhattan Distance
+def heuristic(state):
+
+    distance = 0
+
+    for i in range(9):
+
+        if state[i] != 0:
+
+            goal_pos = goal.index(state[i])
+
+            row1 = i // 3
+            col1 = i % 3
+
+            row2 = goal_pos // 3
+            col2 = goal_pos % 3
+
+            distance += abs(row1 - row2) + abs(col1 - col2)
+
+    return distance
+
+
+# Generate neighbouring states
+def neighbours(state):
+
+    result = []
+
+    zero = state.index(0)
+
+    row = zero // 3
+    col = zero % 3
+
+    moves = [(-1, 0), (1, 0), (0, -1), (0, 1)]
+
+    for dr, dc in moves:
+
+        nr = row + dr
+        nc = col + dc
+
+        if 0 <= nr < 3 and 0 <= nc < 3:
+
+            new_pos = nr * 3 + nc
+
+            new_state = list(state)
+
+            new_state[zero] = new_state[new_pos]
+            new_state[new_pos] = 0
+
+            result.append(tuple(new_state))
+
+    return result
+
+
+# A* Search
+open_list = [(heuristic(start), 0, start, [start])]
+
+g_score = {start: 0}
+
+closed = []
+
+while open_list:
+
+    open_list.sort()
+
+    f, g, current, path = open_list.pop(0)
+
+    if g != g_score[current]:
+        continue
+
+    if current == goal:
+
+        print("\nSolution Found!")
+
+        for state in path:
+
+            print(state[0:3])
+            print(state[3:6])
+            print(state[6:9])
+            print()
+
+        print("Total Moves:", g)
+        break
+
+    if current in closed:
+        continue
+
+    closed.append(current)
+
+    for next_state in neighbours(current):
+
+        new_g = g + 1
+
+        if next_state not in g_score or new_g < g_score[next_state]:
+
+            g_score[next_state] = new_g
+
+            h = heuristic(next_state)
+
+            f = new_g + h
+
+            new_path = path + [next_state]
+
+            open_list.append((f, new_g, next_state, new_path))
+
+else:
+
+    print("No solution found")
