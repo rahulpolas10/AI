@@ -1,0 +1,106 @@
+# Local Beam Search for TSP
+
+n = int(input("Enter number of cities: "))
+
+cities = []
+
+for i in range(n):
+    cities.append(input("Enter city name: "))
+
+print("\nEnter distance matrix:")
+
+distance = []
+
+for i in range(n):
+
+    row = list(map(int, input().split()))
+
+    distance.append(row)
+
+
+k = int(input("Enter beam width k: "))
+
+
+# Calculate route cost
+def cost(route):
+
+    total = 0
+
+    for i in range(len(route) - 1):
+
+        total += distance[route[i]][route[i + 1]]
+
+    total += distance[route[-1]][route[0]]
+
+    return total
+
+
+# Generate initial beam
+beam = []
+
+base = list(range(n))
+
+for shift in range(min(k, n - 1)):
+
+    route = [0] + base[1 + shift:] + base[1:1 + shift]
+
+    if route not in beam:
+        beam.append(route)
+
+
+visited = []
+
+for route in beam:
+    visited.append(route[:])
+
+
+best_route = beam[0][:]
+best_cost = cost(best_route)
+
+
+# Local Beam Search
+for iteration in range(100):
+
+    candidates = []
+
+    for route in beam:
+
+        for i in range(1, n):
+
+            for j in range(i + 1, n):
+
+                new_route = route[:]
+
+                new_route[i], new_route[j] = new_route[j], new_route[i]
+
+                if new_route not in visited:
+
+                    visited.append(new_route[:])
+
+                    candidates.append(new_route)
+
+    if not candidates:
+        break
+
+    candidates.sort(key=cost)
+
+    beam = candidates[:k]
+
+    for route in beam:
+
+        if cost(route) < best_cost:
+
+            best_route = route[:]
+
+            best_cost = cost(route)
+
+
+# Display result
+print("\nBest Route:")
+
+for city in best_route:
+    print(cities[city], end=" -> ")
+
+print(cities[best_route[0]])
+
+print("Minimum Distance:", best_cost)
