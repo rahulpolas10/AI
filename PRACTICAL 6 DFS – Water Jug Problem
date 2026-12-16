@@ -1,0 +1,74 @@
+# DFS for Water Jug Problem
+
+capacity_a = int(input("Enter capacity of Jug A: "))
+capacity_b = int(input("Enter capacity of Jug B: "))
+
+target = int(input("Enter target amount in Jug A: "))
+
+visited = []
+
+path = []
+
+
+def dfs(a, b):
+
+    state = (a, b)
+
+    if state in visited:
+        return False
+
+    visited.append(state)
+
+    path.append(state)
+
+    # Goal test
+    if a == target:
+        return True
+
+    # Fill Jug A
+    if dfs(capacity_a, b):
+        return True
+
+    # Fill Jug B
+    if dfs(a, capacity_b):
+        return True
+
+    # Empty Jug A
+    if dfs(0, b):
+        return True
+
+    # Empty Jug B
+    if dfs(a, 0):
+        return True
+
+    # Pour A into B
+    transfer = min(a, capacity_b - b)
+
+    if dfs(a - transfer, b + transfer):
+        return True
+
+    # Pour B into A
+    transfer = min(b, capacity_a - a)
+
+    if dfs(a + transfer, b - transfer):
+        return True
+
+    path.pop()
+
+    return False
+
+
+if target < 0 or target > capacity_a:
+
+    print("Invalid target")
+
+elif dfs(0, 0):
+
+    print("\nSolution Found:")
+
+    for state in path:
+        print(state)
+
+else:
+
+    print("No solution found")
