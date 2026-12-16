@@ -1,0 +1,67 @@
+# Tower of Hanoi using BFS
+
+n = int(input("Enter number of disks: "))
+
+start = (0,) * n
+goal = (2,) * n
+
+queue = [(start, [])]
+
+visited = [start]
+
+while queue:
+
+    state, path = queue.pop(0)
+
+    if state == goal:
+
+        print("\nSolution Found!")
+
+        for move in path:
+            print(move)
+
+        print("Total Moves:", len(path))
+        break
+
+    # Find top disk on each rod
+    top = [-1, -1, -1]
+
+    for disk in range(n):
+
+        rod = state[disk]
+
+        if top[rod] == -1:
+            top[rod] = disk
+
+    # Generate legal moves
+    for source in range(3):
+
+        if top[source] != -1:
+
+            disk = top[source]
+
+            for destination in range(3):
+
+                if source != destination:
+
+                    if top[destination] == -1 or top[destination] > disk:
+
+                        new_state = list(state)
+
+                        new_state[disk] = destination
+
+                        new_state = tuple(new_state)
+
+                        if new_state not in visited:
+
+                            visited.append(new_state)
+
+                            move = "Move disk " + str(disk + 1) + " from " + str(source) + " to " + str(destination)
+
+                            new_path = path + [move]
+
+                            queue.append((new_state, new_path))
+
+else:
+
+    print("No solution found")
