@@ -1,0 +1,39 @@
+# Rule-Based Chatbot
+
+print("Chatbot: Hello! Welcome.")
+
+while True:
+
+    user = input("\nYou: ").lower()
+
+    words = user.split()
+
+    if "hello" in words or "hi" in words:
+
+        print("Bot: Hello! How can I help you?")
+
+    elif "how are you" in user:
+
+        print("Bot: I am fine. How are you?")
+
+    elif "name" in words:
+
+        print("Bot: I am a simple rule-based chatbot.")
+
+    elif "help" in words:
+
+        print("Bot: Sure! Tell me what you need.")
+
+    elif "thank" in words:
+
+        print("Bot: You are welcome!")
+
+    elif "bye" in words:
+
+        print("Bot: Goodbye! Have a nice day.")
+
+        break
+
+    else:
+
+        print("Bot: Sorry, I did not understand.")
